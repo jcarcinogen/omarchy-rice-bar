@@ -1,6 +1,7 @@
 import QtQuick
 import Quickshell.Io
 import qs.Commons
+import qs.Commons as Commons
 import "RiceModel.js" as RiceModel
 import "LooksModel.js" as LooksModel
 
@@ -20,7 +21,7 @@ Item {
   readonly property bool reducedMotion: pluginEntry.reducedMotion !== false
   readonly property bool showIcon: pluginEntry.showIcon !== false
   readonly property var savedLooks: LooksModel.normalizeLooks(pluginEntry)
-  readonly property string paletteKey: LooksModel.themeKey([String(Color.bar.background), String(Color.bar.text), String(Color.accent)])
+  readonly property string paletteKey: LooksModel.themeKey([String(Commons.Color.bar.background), String(Commons.Color.bar.text), String(Commons.Color.accent)])
   property var widgets: []
   property var undoStack: []
   property var redoStack: []

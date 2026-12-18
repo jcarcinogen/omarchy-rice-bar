@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 import "RiceModel.js" as RiceModel
 import "HostGeometry.js" as HostGeometry
 
@@ -20,11 +21,11 @@ Item {
   readonly property bool stockTransparent: facade ? facade.transparent === true : false
   readonly property bool supported: facade && facade.shell && facade.shell.barConfig && (!facade.shell.barConfig.id || facade.shell.barConfig.id === "omarchy.bar")
   readonly property var recipe: RiceModel.paintRecipe(live.preset)
-  readonly property color nativeForeground: facade ? facade.foreground : Color.bar.text
-  readonly property var contrastPlan: RiceModel.fixedForegroundPlan(RiceModel.styleSurface(Color.bar.background,Color.accent,live.preset),nativeForeground,RiceModel.visibleAlpha(live.opacity,0.32))
+  readonly property color nativeForeground: facade ? facade.foreground : Commons.Color.bar.text
+  readonly property var contrastPlan: RiceModel.fixedForegroundPlan(RiceModel.styleSurface(Commons.Color.bar.background,Commons.Color.accent,live.preset),nativeForeground,RiceModel.visibleAlpha(live.opacity,0.32))
   readonly property color safeSurface: contrastPlan.surface
   readonly property color surfaceColor: Qt.rgba(safeSurface.r,safeSurface.g,safeSurface.b,contrastPlan.alpha)
-  readonly property color themeBorderColor: Color.flatColor(Color.pick("hyprland.active-border",Color.accent),Color.accent)
+  readonly property color themeBorderColor: Commons.Color.flatColor(Commons.Color.pick("hyprland.active-border",Commons.Color.accent),Commons.Color.accent)
   readonly property var paintRects: {
     var axis=vertical?"vertical":"horizontal"
     var rects=recipe.geometry==="none"?[]:recipe.geometry==="widgets"
@@ -84,7 +85,7 @@ Item {
       width:root.vertical?Math.max(0,root.width-4):Math.max(0,Math.min(modelData.x+modelData.width,root.width)-x)
       height:root.vertical?Math.max(0,Math.min(modelData.y+modelData.height,root.height)-y):Math.max(0,root.height-4)
       preset:root.live.preset;surfaceColor:root.surfaceColor;themeBorderColor:root.themeBorderColor
-      accentColor:Color.accent;foregroundColor:root.nativeForeground;cornerRadius:root.live.radius
+      accentColor:Commons.Color.accent;foregroundColor:root.nativeForeground;cornerRadius:root.live.radius
       borderEnabled:root.live.border;vertical:root.vertical;reducedMotion:root.service?root.service.reducedMotion:true
       sectionIndex:index
     }
