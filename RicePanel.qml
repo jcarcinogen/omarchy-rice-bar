@@ -4,6 +4,7 @@ import QtQuick.Layouts
 import QtQuick.Controls as Controls
 import Quickshell.Io
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "RiceModel.js" as RiceModel
 import "LooksModel.js" as LooksModel
@@ -23,7 +24,7 @@ Panel {
   readonly property var barIdentity:hostWidget||root
   readonly property var live:service?service.live:RiceModel.snapshot(settings)
   readonly property bool appearanceControlsEnabled:live.preset!=="omarchy"
-  readonly property color foreground:Color.popups.text
+  readonly property color foreground:Commons.Color.popups.text
   readonly property string fontFamily:Style.font.family
   readonly property var looks:service?service.savedLooks:[]
   readonly property var styles:[
@@ -143,7 +144,7 @@ Panel {
                   Accessible.name:modelData.label+" style. "+modelData.detail
                   Accessible.role:Accessible.Button
                   onClicked:root.selectPreset(modelData.value)
-                  background:Rectangle{radius:8;color:card.hovered?Qt.alpha(Color.accent,0.08):"transparent";border.width:card.activeFocus||root.live.preset===card.modelData.value?2:1;border.color:card.activeFocus||root.live.preset===card.modelData.value?Color.accent:Qt.alpha(root.foreground,0.2)}
+                  background:Rectangle{radius:8;color:card.hovered?Qt.alpha(Commons.Color.accent,0.08):"transparent";border.width:card.activeFocus||root.live.preset===card.modelData.value?2:1;border.color:card.activeFocus||root.live.preset===card.modelData.value?Commons.Color.accent:Qt.alpha(root.foreground,0.2)}
                   contentItem:Column {
                     spacing:2
                     RiceStylePreview{width:parent.width;height:54;preset:card.modelData.value;opacityValue:card.profile.opacity;radiusValue:card.profile.radius;gapValue:card.profile.gap;borderEnabled:card.profile.border;reducedMotion:!root.service||root.service.reducedMotion}
@@ -175,8 +176,8 @@ Panel {
                   value:root.live[settingRow.modelData.key];enabled:root.appearanceControlsEnabled
                   Accessible.name:settingRow.modelData.label
                   onMoved:{var values={};values[settingRow.modelData.key]=Math.round(value);root.persistAppearance(values)}
-                  background:Rectangle{x:slider.leftPadding;y:slider.topPadding+slider.availableHeight/2-2;width:slider.availableWidth;height:4;radius:2;color:Qt.alpha(root.foreground,0.2);Rectangle{width:slider.visualPosition*parent.width;height:parent.height;color:Color.accent;radius:2}}
-                  handle:Rectangle{x:slider.leftPadding+slider.visualPosition*(slider.availableWidth-width);y:slider.topPadding+slider.availableHeight/2-height/2;width:18;height:18;radius:9;color:Color.accent;border.width:slider.activeFocus?2:0;border.color:root.foreground}
+                  background:Rectangle{x:slider.leftPadding;y:slider.topPadding+slider.availableHeight/2-2;width:slider.availableWidth;height:4;radius:2;color:Qt.alpha(root.foreground,0.2);Rectangle{width:slider.visualPosition*parent.width;height:parent.height;color:Commons.Color.accent;radius:2}}
+                  handle:Rectangle{x:slider.leftPadding+slider.visualPosition*(slider.availableWidth-width);y:slider.topPadding+slider.availableHeight/2-height/2;width:18;height:18;radius:9;color:Commons.Color.accent;border.width:slider.activeFocus?2:0;border.color:root.foreground}
                 }
               }
             }

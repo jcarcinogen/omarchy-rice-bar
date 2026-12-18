@@ -1,6 +1,7 @@
 import QtQuick
 import Quickshell.Io
 import qs.Commons
+import qs.Commons as Commons
 
 // Plain TextEdit avoids TextInput's eager clipboard payload retrieval on Qt
 // 6.11.2. All supported paste requests go through a bounded external helper.
@@ -90,9 +91,9 @@ FocusScope {
     Rectangle {
         anchors.fill: parent
         radius: 6
-        color: Qt.alpha(Color.popups.text, 0.05)
+        color: Qt.alpha(Commons.Color.popups.text, 0.05)
         border.width: 1
-        border.color: field.activeFocus ? Color.accent : Qt.alpha(Color.popups.text, 0.3)
+        border.color: field.activeFocus ? Commons.Color.accent : Qt.alpha(Commons.Color.popups.text, 0.3)
     }
     Flickable {
         id: viewport
@@ -127,9 +128,9 @@ FocusScope {
             textFormat: TextEdit.PlainText
             wrapMode: field.multiline ? TextEdit.WrapAnywhere : TextEdit.NoWrap
             selectByMouse: true
-            color: Color.popups.text
-            selectionColor: Color.accent
-            selectedTextColor: Color.popups.background
+            color: Commons.Color.popups.text
+            selectionColor: Commons.Color.accent
+            selectedTextColor: Commons.Color.popups.background
             font.family: Style.font.family
             font.pixelSize: field.multiline ? Style.font.caption : Style.font.bodySmall
             Accessible.name: field.accessibleName
@@ -151,7 +152,7 @@ FocusScope {
         visible: field.text.length === 0 && !editor.inputMethodComposing
         text: field.placeholderText
         textFormat: Text.PlainText
-        color: Qt.alpha(Color.popups.text, 0.6)
+        color: Qt.alpha(Commons.Color.popups.text, 0.6)
         font: editor.font
     }
     // Plain TextEdit has no Controls context menu. Block native primary-selection
